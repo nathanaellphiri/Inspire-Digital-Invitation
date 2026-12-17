@@ -1,23 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wedding Invitation | Insπre</title>
+<title>Mthoko & Tsitsi | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --cream:#faf8f3;
-  --gold:#ad9164;
-  --ink:#39372f;
-  --muted:#888477;
+  --cream:#f8f5ed;
+  --paper:#fffdf8;
+  --terracotta:#a9573f;
+  --rust:#81412f;
+  --gold:#b18a50;
+  --green:#263e32;
+  --ink:#292b25;
+  --muted:#77766c;
 }
 
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
 
 body {
   margin:0;
@@ -28,64 +36,102 @@ body {
 }
 
 .hero {
-  min-height:95vh;
+  min-height:100vh;
   display:flex;
-  align-items:center;
-  justify-content:center;
   flex-direction:column;
-  padding:30px 20px;
-  background:
-    linear-gradient(#17171455,#17171466),
-    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600') center/cover;
+  justify-content:center;
+  align-items:center;
+  padding:70px 20px;
   color:white;
+  position:relative;
+  background:
+    linear-gradient(#17251dcc,#17251d88),
+    url('https://images.unsplash.com/photo-1648328414427-fc902f51808c?fm=jpg&ixlib=rb-4.1.0&q=85&w=1800')
+    center/cover;
 }
 
-.label {
+.hero::before,
+.hero::after {
+  content:"";
+  position:absolute;
+  left:22px;
+  right:22px;
+  height:1px;
+  background:#d9bd8b99;
+}
+
+.hero::before {top:22px}
+.hero::after {bottom:22px}
+
+.hero-content {
+  position:relative;
+  z-index:1;
+  max-width:750px;
+}
+
+.eyebrow {
   font-size:10px;
   letter-spacing:4px;
   text-transform:uppercase;
   color:var(--gold);
 }
 
-.hero .label {color:#e6d5b5}
-
-h1,h2,h3 {
-  font-family:'Playfair Display',serif;
-  font-weight:400;
+.hero .eyebrow {
+  color:#e8c99a;
 }
 
 .hero h1 {
-  font-size:clamp(48px,11vw,85px);
-  line-height:1.1;
-  margin:25px 0;
+  font-family:'Playfair Display',serif;
+  font-weight:400;
+  font-size:clamp(55px,11vw,100px);
+  line-height:1.05;
+  margin:35px 0 20px;
 }
 
 .hero h1 span {
-  font-style:italic;
-  color:#e8d2aa;
+  display:block;
 }
 
-.hero p {
+.hero h1 .ampersand {
+  color:#d5ad78;
+  font-style:italic;
+  font-size:.65em;
+  margin:8px 0;
+}
+
+.hero-date {
   font-size:12px;
+  letter-spacing:4px;
+  margin-top:30px;
+}
+
+.hero-subtitle {
+  font-size:11px;
   letter-spacing:3px;
+  margin-top:25px;
 }
 
 .line {
   width:55px;
   height:1px;
   background:var(--gold);
-  margin:22px auto;
+  margin:25px auto;
 }
 
 .link {
   display:inline-block;
   text-decoration:none;
-  background:var(--ink);
+  background:var(--green);
   color:white;
-  padding:15px 27px;
+  padding:15px 28px;
   font-size:10px;
   letter-spacing:2px;
-  margin-top:20px;
+  margin-top:22px;
+  transition:.25s;
+}
+
+.link:hover {
+  background:var(--terracotta);
 }
 
 .hero .link {
@@ -93,132 +139,234 @@ h1,h2,h3 {
   border:1px solid #ffffffaa;
 }
 
-section {padding:85px 20px}
+section {
+  padding:90px 20px;
+}
 
 h2 {
-  font-size:clamp(35px,7vw,49px);
-  margin:18px 0;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,7vw,52px);
+  font-weight:400;
+  line-height:1.2;
+  margin:20px 0;
+}
+
+h2 em {
+  color:var(--terracotta);
 }
 
 .intro {
-  max-width:510px;
+  max-width:540px;
   margin:auto;
   color:var(--muted);
   font-size:14px;
   line-height:2;
 }
 
+.pattern {
+  height:9px;
+  width:90px;
+  margin:25px auto;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--terracotta) 0 3px,
+      transparent 3px 8px
+    );
+  opacity:.7;
+}
+
 .countdown {
   display:flex;
   justify-content:center;
-  gap:12px;
   flex-wrap:wrap;
-  margin-top:35px;
+  gap:12px;
+  margin-top:40px;
 }
 
 .time {
-  border:1px solid #e5ddcd;
-  padding:17px 12px;
-  min-width:75px;
+  border:1px solid #ded4c2;
+  background:var(--paper);
+  min-width:85px;
+  padding:18px 12px;
 }
 
 .time strong {
   display:block;
-  font:30px 'Playfair Display',serif;
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  font-weight:400;
+  color:var(--terracotta);
 }
 
 .time small {
+  display:block;
   color:var(--muted);
   font-size:9px;
   letter-spacing:2px;
   text-transform:uppercase;
+  margin-top:5px;
 }
 
-.details {background:#f0ebdf}
+.details {
+  background:#eee8dc;
+}
 
 .grid {
-  max-width:750px;
-  margin:40px auto 0;
+  max-width:800px;
+  margin:45px auto 0;
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:20px;
 }
 
 .detail {
-  background:var(--cream);
-  padding:30px 15px;
+  background:var(--paper);
+  padding:35px 20px;
+  border-bottom:3px solid var(--terracotta);
 }
 
-.detail h3 {font-size:25px}
+.detail h3 {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-weight:400;
+}
 
 .detail p {
   font-size:13px;
+  line-height:2;
   color:var(--muted);
-  line-height:1.9;
 }
 
 .gallery {
-  max-width:850px;
-  margin:35px auto 0;
+  max-width:950px;
+  margin:40px auto 0;
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:14px;
+  gap:15px;
 }
 
 .gallery img {
+  display:block;
   width:100%;
-  height:250px;
+  height:270px;
   object-fit:cover;
+  background:#e7dfd1;
 }
 
-.gallery img:first-child {height:330px}
+.gallery img:first-child {
+  height:380px;
+}
 
-.rsvp {background:#f0ebdf}
+.gallery img:last-child {
+  object-position:center;
+}
+
+.gallery-note {
+  margin-top:20px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.rsvp {
+  background:var(--green);
+  color:white;
+}
+
+.rsvp .eyebrow {
+  color:#d7b77e;
+}
+
+.rsvp h2 {
+  color:white;
+}
+
+.rsvp .intro {
+  color:#d0d4ca;
+}
 
 form {
-  max-width:420px;
+  max-width:430px;
   margin:35px auto;
 }
 
-input,select {
+input,
+select {
   display:block;
   width:100%;
-  padding:15px;
-  margin:12px 0;
-  border:1px solid #ddd3c1;
-  background:var(--cream);
+  padding:16px;
+  margin:13px 0;
+  border:1px solid #d9d0c0;
+  background:var(--paper);
   font:inherit;
   color:var(--ink);
+  border-radius:0;
 }
 
 button {
   width:100%;
-  padding:16px;
-  background:var(--ink);
+  padding:17px;
+  margin-top:8px;
+  background:var(--terracotta);
   color:white;
   border:0;
-  letter-spacing:2px;
+  font:inherit;
+  font-size:10px;
+  letter-spacing:3px;
   cursor:pointer;
 }
 
-footer {
-  background:#34352d;
-  color:white;
-  padding:55px 20px;
+button:hover {
+  background:var(--rust);
 }
 
-footer h2 {color:#e8d2aa}
+footer {
+  background:#202b24;
+  color:white;
+  padding:65px 20px;
+}
+
+footer h2 {
+  color:#e5c69a;
+  font-size:42px;
+}
 
 footer p {
-  font-size:11px;
-  color:#ccc5b8;
+  font-size:10px;
+  color:#c5c6bc;
   letter-spacing:2px;
+  line-height:2;
 }
 
-@media(max-width:500px) {
-  section {padding:65px 18px}
-  .gallery img,.gallery img:first-child {
+footer .eyebrow {
+  color:#d7b77e;
+}
+
+@media(max-width:550px) {
+  section {
+    padding:70px 18px;
+  }
+
+  .hero {
+    min-height:90vh;
+  }
+
+  .gallery {
+    gap:9px;
+  }
+
+  .gallery img,
+  .gallery img:first-child {
     height:190px;
+  }
+
+  .time {
+    min-width:72px;
+    padding:15px 8px;
+  }
+
+  .time strong {
+    font-size:27px;
   }
 }
 </style>
@@ -227,94 +375,204 @@ footer p {
 <body>
 
 <header class="hero">
-  <div class="label">Together with our families</div>
+  <div class="hero-content">
 
-  <h1>
-    <span id="groomName">Alexander</span>
-    <span>&</span>
-    <span id="brideName">Olivia</span>
-  </h1>
+    <div class="eyebrow">Together with our families</div>
 
-  <div class="line"></div>
-  <p>ARE GETTING MARRIED</p>
-  <p id="heroDate">20 · 06 · 2027</p>
-  <a href="#invitation" class="link">OPEN INVITATION</a>
+    <h1>
+      <span id="groomName">Mthoko</span>
+      <span class="ampersand">&</span>
+      <span id="brideName">Tsitsi</span>
+    </h1>
+
+    <div class="line"></div>
+
+    <p class="hero-subtitle">A CELEBRATION OF LOVE & HERITAGE</p>
+
+    <p class="hero-date" id="heroDate">20 · 06 · 2027</p>
+
+    <a href="#invitation" class="link">EXPLORE OUR INVITATION</a>
+
+  </div>
 </header>
 
 <section id="invitation">
-  <div class="label">A celebration of love</div>
-  <h2>Two hearts.<br><i>One beautiful journey.</i></h2>
-  <div class="line"></div>
+
+  <div class="eyebrow">Rooted in love</div>
+
+  <h2>
+    Two families.<br>
+    <em>One beautiful beginning.</em>
+  </h2>
+
+  <div class="pattern"></div>
 
   <p class="intro" id="invitationMessage">
     With grateful hearts and the blessings of our families,
     we invite you to celebrate the beginning of our forever.
-    Your presence would mean the world to us.
+    Join us as we honour love, family and the beauty of our heritage.
   </p>
+
 </section>
 
 <section>
-  <div class="label">Save the date</div>
-  <h2>Counting down to forever</h2>
+
+  <div class="eyebrow">The big day</div>
+
+  <h2>Our forever begins</h2>
+
+  <p class="intro">The countdown to a beautiful new chapter.</p>
 
   <div class="countdown">
-    <div class="time"><strong id="days">00</strong><small>Days</small></div>
-    <div class="time"><strong id="hours">00</strong><small>Hours</small></div>
-    <div class="time"><strong id="minutes">00</strong><small>Minutes</small></div>
-    <div class="time"><strong id="seconds">00</strong><small>Seconds</small></div>
+
+    <div class="time">
+      <strong id="days">00</strong>
+      <small>Days</small>
+    </div>
+
+    <div class="time">
+      <strong id="hours">00</strong>
+      <small>Hours</small>
+    </div>
+
+    <div class="time">
+      <strong id="minutes">00</strong>
+      <small>Minutes</small>
+    </div>
+
+    <div class="time">
+      <strong id="seconds">00</strong>
+      <small>Seconds</small>
+    </div>
+
   </div>
+
 </section>
 
 <section class="details">
-  <div class="label">Join us</div>
+
+  <div class="eyebrow">We would be honoured</div>
+
   <h2>The celebration</h2>
 
+  <div class="pattern"></div>
+
   <div class="grid">
+
     <div class="detail">
-      <div class="label">The date</div>
+
+      <div class="eyebrow">The date</div>
+
       <h3 id="cardDate">20 June 2027</h3>
+
       <p>
         <span id="weddingDay">Sunday</span><br>
         <span id="weddingTimeDisplay">12:00</span>
       </p>
+
     </div>
 
     <div class="detail">
-      <div class="label">The location</div>
+
+      <div class="eyebrow">The location</div>
+
       <h3 id="venueName">Bulawayo</h3>
+
       <p>
         <span id="countryName">Zimbabwe</span><br>
         <span id="venueAddress">Venue to be announced</span>
       </p>
-      <a class="link" id="mapLink"
-         href="https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe"
-         target="_blank" rel="noopener">VIEW MAP</a>
+
+      <a
+        class="link"
+        id="mapLink"
+        href="https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe"
+        target="_blank"
+        rel="noopener"
+      >GET DIRECTIONS</a>
+
     </div>
+
   </div>
+
 </section>
 
 <section>
-  <div class="label">Our memories</div>
-  <h2>A glimpse of us</h2>
-  <p class="intro">Every love story is beautiful. This one is ours.</p>
+
+  <div class="eyebrow">A little glimpse</div>
+
+  <h2>Love in every detail</h2>
+
+  <p class="intro">
+    Celebrating our love, our people and the heritage that makes us who we are.
+  </p>
 
   <div class="gallery">
-    <img id="gallery1" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700" alt="Wedding couple">
-    <img id="gallery2" src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700" alt="Wedding celebration">
-    <img id="gallery3" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700" alt="Wedding memories">
-  "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700"
+
+    <img
+      id="gallery1"
+      src="https://images.unsplash.com/photo-1648328414427-fc902f51808c?fm=jpg&ixlib=rb-4.1.0&q=85&w=1000"
+      alt="African couple in elegant traditional attire"
+      loading="lazy"
+    >
+
+    <img
+      id="gallery2"
+      src="https://static.showit.co/800/aCHAKgN-R6a0XNK9rayL2Q/155461/tomi_and_tolu_traditional_wedding_ziggy_on_the_lens_photographer_oruka_events_wedding_planner_toronto_aso_oke_fabric_burnt_orange_nigerian_gele_aso_ebi_ottawa_event107.jpg"
+      alt="Couple in warm traditional wedding attire"
+      loading="lazy"
+    >
+
+    <img
+      id="gallery3"
+      src="https://www.uyinqabadesigns.co.za/cdn/shop/files/354d1649-2cb2-4159-a086-03e7b7c0ccdd.jpg?v=1720942924&width=1066"
+      alt="African couple in contemporary cultural wedding outfits"
+      loading="lazy"
+    >
+
+    <img
+      id="gallery4"
+      src="https://img.lemde.fr/2022/07/13/0/0/3072/2048/1440/960/60/0/4057926_1657719997095-fnbj5746.JPG"
+      alt="Traditional African wedding portrait"
+      loading="lazy"
+    >
+
   </div>
+
+  <p class="gallery-note">
+    A celebration of culture, family and love.
+  </p>
+
 </section>
 
 <section class="rsvp">
-  <div class="label">We would love to see you</div>
+
+  <div class="eyebrow">Your presence is a gift</div>
+
   <h2>Kindly RSVP</h2>
-  <p class="intro">Please let us know if you can join us.</p>
+
+  <p class="intro">
+    Please let us know if you will be joining us
+    for this special celebration.
+  </p>
 
   <form action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
-    <input type="hidden" name="_subject" value="Wedding RSVP">
-    <input type="text" name="Guest name" placeholder="Your full name" required>
-    <input type="email" name="Email" placeholder="Your email address" required>
+
+    <input type="hidden" name="_subject" value="Mthoko & Tsitsi Wedding RSVP">
+
+    <input
+      type="text"
+      name="Guest name"
+      placeholder="Your full name"
+      required
+    >
+
+    <input
+      type="email"
+      name="Email"
+      placeholder="Your email address"
+      required
+    >
 
     <select name="Attendance" required>
       <option value="">Will you attend?</option>
@@ -322,17 +580,32 @@ footer p {
       <option>Regretfully declines</option>
     </select>
 
-    <input type="number" name="Guests" min="1" max="10" placeholder="Number of guests">
+    <input
+      type="number"
+      name="Guests"
+      min="1"
+      max="10"
+      placeholder="Number of guests"
+    >
+
     <button type="submit">SEND RSVP</button>
+
   </form>
+
 </section>
 
 <footer>
-  <div class="label">With love</div>
-  <h2 id="footerNames">Alexander & Olivia</h2>
+
+  <div class="eyebrow">With love and gratitude</div>
+
+  <h2 id="footerNames">Mthoko & Tsitsi</h2>
+
   <p id="footerDate">20 JUNE 2027 · BULAWAYO</p>
-  <div class="line"></div>
+
+  <div class="pattern"></div>
+
   <p>DESIGNED WITH LOVE BY INSπRE</p>
+
 </footer>
 
 <script>
@@ -343,8 +616,9 @@ footer p {
 // ======================================
 
 const weddingDetails = {
-  bride: "Olivia",
-  groom: "Alexander",
+
+  bride: "Tsitsi",
+  groom: "Mthoko",
 
   weddingDate: "2027-06-20",
   weddingTime: "12:00",
@@ -353,16 +627,24 @@ const weddingDetails = {
   country: "Zimbabwe",
   venueAddress: "Venue to be announced",
 
-  message: "With grateful hearts and the blessings of our families, we invite you to celebrate the beginning of our forever.",
+  message:
+    "With grateful hearts and the blessings of our families, we invite you to celebrate the beginning of our forever. Join us as we honour love, family and the beauty of our heritage.",
 
-  mapLink: "https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe",
+  mapLink:
+    "https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe",
 
   gallery: [
-    "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700",
-    "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700",
-    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700",
-    "https://images.unsplash.com/photo-1519741497674-611481863552?w=700"
+
+    "https://images.unsplash.com/photo-1648328414427-fc902f51808c?fm=jpg&ixlib=rb-4.1.0&q=85&w=1000",
+
+    "https://static.showit.co/800/aCHAKgN-R6a0XNK9rayL2Q/155461/tomi_and_tolu_traditional_wedding_ziggy_on_the_lens_photographer_oruka_events_wedding_planner_toronto_aso_oke_fabric_burnt_orange_nigerian_gele_aso_ebi_ottawa_event107.jpg",
+
+    "https://www.uyinqabadesigns.co.za/cdn/shop/files/354d1649-2cb2-4159-a086-03e7b7c0ccdd.jpg?v=1720942924&width=1066",
+
+    "https://img.lemde.fr/2022/07/13/0/0/3072/2048/1440/960/60/0/4057926_1657719997095-fnbj5746.JPG"
+
   ]
+
 };
 
 // ======================================
@@ -375,35 +657,58 @@ const fullDate = new Date(
 );
 
 const formattedDate = fullDate.toLocaleDateString("en-GB", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  timeZone: "Africa/Harare"
+  day:"numeric",
+  month:"long",
+  year:"numeric",
+  timeZone:"Africa/Harare"
 });
 
 const heroFormattedDate = fullDate.toLocaleDateString("en-GB", {
-  day: "2-digit",
-  month: "2-digit",
-  year: "numeric",
-  timeZone: "Africa/Harare"
+  day:"2-digit",
+  month:"2-digit",
+  year:"numeric",
+  timeZone:"Africa/Harare"
 }).replace(/\//g, " · ");
 
 const weddingDay = fullDate.toLocaleDateString("en-GB", {
-  weekday: "long",
-  timeZone: "Africa/Harare"
+  weekday:"long",
+  timeZone:"Africa/Harare"
 });
 
-document.getElementById("groomName").textContent = weddingDetails.groom;
-document.getElementById("brideName").textContent = weddingDetails.bride;
-document.getElementById("heroDate").textContent = heroFormattedDate;
-document.getElementById("cardDate").textContent = formattedDate;
-document.getElementById("weddingDay").textContent = weddingDay;
-document.getElementById("weddingTimeDisplay").textContent = weddingDetails.weddingTime;
-document.getElementById("venueName").textContent = weddingDetails.venue;
-document.getElementById("countryName").textContent = weddingDetails.country;
-document.getElementById("venueAddress").textContent = weddingDetails.venueAddress;
-document.getElementById("invitationMessage").textContent = weddingDetails.message;
-document.getElementById("mapLink").href = weddingDetails.mapLink;
+// NAMES AND WEDDING INFORMATION
+
+document.getElementById("groomName").textContent =
+  weddingDetails.groom;
+
+document.getElementById("brideName").textContent =
+  weddingDetails.bride;
+
+document.getElementById("heroDate").textContent =
+  heroFormattedDate;
+
+document.getElementById("cardDate").textContent =
+  formattedDate;
+
+document.getElementById("weddingDay").textContent =
+  weddingDay;
+
+document.getElementById("weddingTimeDisplay").textContent =
+  weddingDetails.weddingTime;
+
+document.getElementById("venueName").textContent =
+  weddingDetails.venue;
+
+document.getElementById("countryName").textContent =
+  weddingDetails.country;
+
+document.getElementById("venueAddress").textContent =
+  weddingDetails.venueAddress;
+
+document.getElementById("invitationMessage").textContent =
+  weddingDetails.message;
+
+document.getElementById("mapLink").href =
+  weddingDetails.mapLink;
 
 document.getElementById("footerNames").textContent =
   `${weddingDetails.groom} & ${weddingDetails.bride}`;
@@ -411,23 +716,33 @@ document.getElementById("footerNames").textContent =
 document.getElementById("footerDate").textContent =
   `${heroFormattedDate} · ${weddingDetails.venue.toUpperCase()}`;
 
-// UPDATE GALLERY PHOTOGRAPHS
+
+// GALLERY IMAGES
+
 weddingDetails.gallery.forEach((photo, index) => {
+
   const image = document.getElementById(`gallery${index + 1}`);
+
   if (image && photo) {
     image.src = photo;
   }
+
 });
 
+
 // COUNTDOWN
+
 function updateCountdown() {
+
   const wedding = fullDate.getTime();
   const now = Date.now();
   const distance = wedding - now;
 
   if (distance <= 0) {
+
     document.querySelector(".countdown").innerHTML =
       "The celebration is here!";
+
     return;
   }
 
@@ -442,9 +757,11 @@ function updateCountdown() {
 
   document.getElementById("seconds").textContent =
     Math.floor(distance % 60000 / 1000);
+
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
 </script>
