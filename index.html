@@ -215,26 +215,6 @@ footer p {
   letter-spacing:2px;
 }
 
-/* MUSIC PLAYER */
-.music-player {
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  z-index:1000;
-}
-
-.music-toggle {
-  width:auto;
-  padding:13px 20px;
-  border:1px solid var(--gold);
-  border-radius:30px;
-  background:var(--ink);
-  color:white;
-  font-size:11px;
-  letter-spacing:1px;
-  box-shadow:0 3px 12px #0002;
-}
-
 @media(max-width:500px) {
   section {padding:65px 18px}
   .gallery img,.gallery img:first-child {
@@ -245,14 +225,6 @@ footer p {
 </head>
 
 <body>
-
-<!-- MUSIC PLAYER -->
-<div class="music-player" id="musicPlayer">
-  <audio id="weddingMusic" loop></audio>
-  <button class="music-toggle" id="musicButton" type="button" onclick="toggleMusic()">
-    ♫ PLAY MUSIC
-  </button>
-</div>
 
 <header class="hero">
   <div class="label">Together with our families</div>
@@ -390,13 +362,7 @@ const weddingDetails = {
     "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700",
     "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700",
     "https://images.unsplash.com/photo-1519741497674-611481863552?w=700"
-  ],
-
-  // ADD EACH CLIENT'S APPROVED MUSIC FILE HERE
-  music: {
-    enabled: true,
-    track: ""
-  }
+  ]
 };
 
 // ======================================
@@ -480,40 +446,6 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
-
-// ======================================
-// MUSIC PLAYER
-// ======================================
-
-const music = document.getElementById("weddingMusic");
-const musicButton = document.getElementById("musicButton");
-const musicPlayer = document.getElementById("musicPlayer");
-
-if (weddingDetails.music.enabled && weddingDetails.music.track.trim()) {
-  music.src = weddingDetails.music.track;
-} else {
-  musicPlayer.style.display = "none";
-}
-
-async function toggleMusic() {
-  if (!music.src) return;
-
-  if (music.paused) {
-    try {
-      await music.play();
-      musicButton.textContent = "Ⅱ PAUSE MUSIC";
-    } catch (error) {
-      musicButton.textContent = "♫ TRY AGAIN";
-    }
-  } else {
-    music.pause();
-    musicButton.textContent = "♫ PLAY MUSIC";
-  }
-}
-
-music.addEventListener("ended", () => {
-  musicButton.textContent = "♫ PLAY MUSIC";
-});
 
 </script>
 
