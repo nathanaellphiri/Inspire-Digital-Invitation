@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alexander & Olivia | Our Wedding</title>
+<title>Wedding Invitation | Insπre</title>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
@@ -139,13 +139,13 @@ footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
 <header class="hero">
   <div class="label">Together with our families</div>
   <h1>
-  <span id="groomName">Alexander</span>
-  <span>&</span>
-  <span id="brideName">Olivia</span>
-</h1>
+    <span id="groomName">Alexander</span>
+    <span>&</span>
+    <span id="brideName">Olivia</span>
+  </h1>
   <div class="line"></div>
   <p>ARE GETTING MARRIED</p>
-  <p>20 · 06 · 2027</p>
+  <p id="heroDate">20 · 06 · 2027</p>
   <a href="#invitation" class="link">OPEN INVITATION</a>
 </header>
 
@@ -153,7 +153,7 @@ footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
   <div class="label">A celebration of love</div>
   <h2>Two hearts.<br><i>One beautiful journey.</i></h2>
   <div class="line"></div>
-  <p class="intro">
+  <p class="intro" id="invitationMessage">
     With grateful hearts and the blessings of our families,
     we invite you to celebrate the beginning of our forever.
     Your presence would mean the world to us.
@@ -177,14 +177,14 @@ footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
   <div class="grid">
     <div class="detail">
       <div class="label">The date</div>
-      <h3>20 June 2027</h3>
-      <p>Sunday<br>Time to be announced</p>
+      <h3 id="cardDate">20 June 2027</h3>
+      <p><span id="weddingDay">Sunday</span><br><span id="weddingTimeDisplay">12:00</span></p>
     </div>
     <div class="detail">
       <div class="label">The location</div>
-      <h3>Bulawayo</h3>
-      <p>Zimbabwe<br>Venue to be announced</p>
-      <a class="link" href="https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe" target="_blank">VIEW MAP</a>
+      <h3 id="venueName">Bulawayo</h3>
+      <p><span id="countryName">Zimbabwe</span><br><span id="venueAddress">Venue to be announced</span></p>
+      <a class="link" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe" target="_blank" rel="noopener">VIEW MAP</a>
     </div>
   </div>
 </section>
@@ -194,10 +194,10 @@ footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
   <h2>A glimpse of us</h2>
   <p class="intro">Every love story is beautiful. This one is ours.</p>
   <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700" alt="Wedding couple">
-    <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700" alt="Wedding celebration">
-    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700" alt="Wedding memories">
-    <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=700" alt="Wedding flowers">
+    <img id="gallery1" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700" alt="Wedding couple">
+    <img id="gallery2" src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700" alt="Wedding celebration">
+    <img id="gallery3" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700" alt="Wedding memories">
+    <img id="gallery4" src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=700" alt="Wedding flowers">
   </div>
 </section>
 
@@ -207,7 +207,7 @@ footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
   <p class="intro">Please let us know if you can join us.</p>
 
   <form action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
-    <input type="hidden" name="_subject" value="Wedding RSVP - Alexander and Olivia">
+    <input type="hidden" name="_subject" value="Wedding RSVP">
     <input type="text" name="Guest name" placeholder="Your full name" required>
     <input type="email" name="Email" placeholder="Your email address" required>
     <select name="Attendance" required>
@@ -222,12 +222,11 @@ footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
 
 <footer>
   <div class="label">With love</div>
-  <h2>Alexander & Olivia</h2>
-  <p>20 JUNE 2027 · BULAWAYO</p>
+  <h2 id="footerNames">Alexander & Olivia</h2>
+  <p id="footerDate">20 JUNE 2027 · BULAWAYO</p>
   <div class="line"></div>
   <p>DESIGNED WITH LOVE BY INSπRE</p>
 </footer>
-
 
 <script>
 
@@ -245,14 +244,18 @@ const weddingDetails = {
 
   venue: "Bulawayo",
   country: "Zimbabwe",
-
-  day: "Sunday",
+  venueAddress: "Venue to be announced",
 
   message: "With grateful hearts and the blessings of our families, we invite you to celebrate the beginning of our forever.",
 
   mapLink: "https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe",
 
-  rsvpEmail: "YOUR_EMAIL_HERE"
+  gallery: [
+    "https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700",
+    "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700",
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700",
+    "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=700"
+  ]
 };
 
 // ======================================
@@ -264,34 +267,52 @@ const fullDate = new Date(
   `${weddingDetails.weddingDate}T${weddingDetails.weddingTime}:00+02:00`
 );
 
-document.getElementById("groomName").textContent =
-  weddingDetails.groom;
+const formattedDate = fullDate.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Africa/Harare"
+});
 
-document.getElementById("brideName").textContent =
-  weddingDetails.bride;
+const heroFormattedDate = fullDate.toLocaleDateString("en-GB", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  timeZone: "Africa/Harare"
+}).replace(/\//g, " · ");
 
-document.getElementById("weddingDate").textContent =
-  fullDate.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
+const weddingDay = fullDate.toLocaleDateString("en-GB", {
+  weekday: "long",
+  timeZone: "Africa/Harare"
+});
 
-document.getElementById("weddingDay").textContent =
-  weddingDetails.day;
+document.getElementById("groomName").textContent = weddingDetails.groom;
+document.getElementById("brideName").textContent = weddingDetails.bride;
+document.getElementById("heroDate").textContent = heroFormattedDate;
+document.getElementById("cardDate").textContent = formattedDate;
+document.getElementById("weddingDay").textContent = weddingDay;
+document.getElementById("weddingTimeDisplay").textContent = weddingDetails.weddingTime;
+document.getElementById("venueName").textContent = weddingDetails.venue;
+document.getElementById("countryName").textContent = weddingDetails.country;
+document.getElementById("venueAddress").textContent = weddingDetails.venueAddress;
+document.getElementById("invitationMessage").textContent = weddingDetails.message;
+document.getElementById("mapLink").href = weddingDetails.mapLink;
 
-document.getElementById("venueName").textContent =
-  weddingDetails.venue;
+document.getElementById("footerNames").textContent =
+  `${weddingDetails.groom} & ${weddingDetails.bride}`;
 
-document.getElementById("countryName").textContent =
-  weddingDetails.country;
+document.getElementById("footerDate").textContent =
+  `${heroFormattedDate} · ${weddingDetails.venue.toUpperCase()}`;
 
-document.getElementById("invitationMessage").textContent =
-  weddingDetails.message;
+// UPDATE GALLERY PHOTOGRAPHS
+weddingDetails.gallery.forEach((photo, index) => {
+  const image = document.getElementById(`gallery${index + 1}`);
+  if (image && photo) {
+    image.src = photo;
+  }
+});
 
-document.getElementById("mapLink").href =
-  weddingDetails.mapLink;
-
+// COUNTDOWN
 function updateCountdown() {
   const wedding = fullDate.getTime();
   const now = Date.now();
@@ -320,7 +341,6 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 </script>
-
 
 </body>
 </html>
