@@ -138,7 +138,11 @@ footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
 
 <header class="hero">
   <div class="label">Together with our families</div>
-  <h1>Alexander <span>&</span> Olivia</h1>
+  <h1>
+  <span id="groomName">Alexander</span>
+  <span>&</span>
+  <span id="brideName">Olivia</span>
+</h1>
   <div class="line"></div>
   <p>ARE GETTING MARRIED</p>
   <p>20 · 06 · 2027</p>
@@ -224,43 +228,99 @@ footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
   <p>DESIGNED WITH LOVE BY INSπRE</p>
 </footer>
 
+
 <script>
 
-// ==================================
-// INSPIRE WEDDING DETAILS
-// Edit these details for each client
-// ==================================
+// ======================================
+// INSπRE - CLIENT WEDDING DETAILS
+// ONLY EDIT THIS SECTION FOR EACH CLIENT
+// ======================================
 
 const weddingDetails = {
-    bride: "Olivia",
-    groom: "Alexander",
-    weddingDate: "2027-06-20T12:00:00+02:00",
-    venue: "Bulawayo, Zimbabwe",
-    message: "Together with our families, we invite you to celebrate our wedding."
+  bride: "Olivia",
+  groom: "Alexander",
+
+  weddingDate: "2027-06-20",
+  weddingTime: "12:00",
+
+  venue: "Bulawayo",
+  country: "Zimbabwe",
+
+  day: "Sunday",
+
+  message: "With grateful hearts and the blessings of our families, we invite you to celebrate the beginning of our forever.",
+
+  mapLink: "https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe",
+
+  rsvpEmail: "YOUR_EMAIL_HERE"
 };
 
+// ======================================
+// AUTOMATIC WEBSITE UPDATES
+// DO NOT EDIT BELOW THIS LINE
+// ======================================
+
+const fullDate = new Date(
+  `${weddingDetails.weddingDate}T${weddingDetails.weddingTime}:00+02:00`
+);
+
+document.getElementById("groomName").textContent =
+  weddingDetails.groom;
+
+document.getElementById("brideName").textContent =
+  weddingDetails.bride;
+
+document.getElementById("weddingDate").textContent =
+  fullDate.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+document.getElementById("weddingDay").textContent =
+  weddingDetails.day;
+
+document.getElementById("venueName").textContent =
+  weddingDetails.venue;
+
+document.getElementById("countryName").textContent =
+  weddingDetails.country;
+
+document.getElementById("invitationMessage").textContent =
+  weddingDetails.message;
+
+document.getElementById("mapLink").href =
+  weddingDetails.mapLink;
+
 function updateCountdown() {
-  const wedding = new Date("2027-06-20T12:00:00+02:00").getTime();
+  const wedding = fullDate.getTime();
   const now = Date.now();
   const distance = wedding - now;
 
-  if(distance <= 0) {
-    document.querySelector(".countdown").innerHTML = "The celebration is here!";
+  if (distance <= 0) {
+    document.querySelector(".countdown").innerHTML =
+      "The celebration is here!";
     return;
   }
 
   document.getElementById("days").textContent =
     Math.floor(distance / 86400000);
+
   document.getElementById("hours").textContent =
     Math.floor(distance % 86400000 / 3600000);
+
   document.getElementById("minutes").textContent =
     Math.floor(distance % 3600000 / 60000);
+
   document.getElementById("seconds").textContent =
     Math.floor(distance % 60000 / 1000);
 }
+
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
+
 </script>
+
 
 </body>
 </html>
