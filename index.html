@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexander & Olivia | Our Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#faf8f3;
+  --gold:#ad9164;
+  --ink:#39372f;
+  --muted:#888477;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  text-align:center;
+}
+.hero {
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:30px 20px;
+  background:
+    linear-gradient(#17171455,#17171466),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600') center/cover;
+  color:white;
+}
+.label {
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+.hero .label {color:#e6d5b5}
+h1,h2,h3 {font-family:'Playfair Display',serif;font-weight:400}
+.hero h1 {
+  font-size:clamp(48px,11vw,85px);
+  line-height:1.1;
+  margin:25px 0;
+}
+.hero h1 span {font-style:italic;color:#e8d2aa}
+.hero p {font-size:12px;letter-spacing:3px}
+.line {
+  width:55px;height:1px;
+  background:var(--gold);
+  margin:22px auto;
+}
+.link {
+  display:inline-block;
+  text-decoration:none;
+  background:var(--ink);
+  color:white;
+  padding:15px 27px;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:20px;
+}
+.hero .link {background:transparent;border:1px solid #ffffffaa}
+section {padding:85px 20px}
+h2 {font-size:clamp(35px,7vw,49px);margin:18px 0}
+.intro {
+  max-width:510px;
+  margin:auto;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+.countdown {
+  display:flex;justify-content:center;
+  gap:12px;flex-wrap:wrap;margin-top:35px;
+}
+.time {
+  border:1px solid #e5ddcd;
+  padding:17px 12px;min-width:75px;
+}
+.time strong {
+  display:block;
+  font:30px 'Playfair Display',serif;
+}
+.time small {
+  color:var(--muted);font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.details {background:#f0ebdf}
+.grid {
+  max-width:750px;margin:40px auto 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:20px;
+}
+.detail {background:var(--cream);padding:30px 15px}
+.detail h3 {font-size:25px}
+.detail p {font-size:13px;color:var(--muted);line-height:1.9}
+.gallery {
+  max-width:850px;margin:35px auto 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.gallery img {
+  width:100%;height:250px;object-fit:cover;
+}
+.gallery img:first-child {height:330px}
+.rsvp {background:#f0ebdf}
+form {max-width:420px;margin:35px auto}
+input,select {
+  display:block;width:100%;
+  padding:15px;margin:12px 0;
+  border:1px solid #ddd3c1;
+  background:var(--cream);
+  font:inherit;color:var(--ink);
+}
+button {
+  width:100%;padding:16px;
+  background:var(--ink);color:white;
+  border:0;letter-spacing:2px;cursor:pointer;
+}
+footer {background:#34352d;color:white;padding:55px 20px}
+footer h2 {color:#e8d2aa}
+footer p {font-size:11px;color:#ccc5b8;letter-spacing:2px}
+@media(max-width:500px) {
+  section {padding:65px 18px}
+  .gallery img,.gallery img:first-child {height:190px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="label">Together with our families</div>
+  <h1>Alexander <span>&</span> Olivia</h1>
+  <div class="line"></div>
+  <p>ARE GETTING MARRIED</p>
+  <p>20 · 06 · 2027</p>
+  <a href="#invitation" class="link">OPEN INVITATION</a>
+</header>
+
+<section id="invitation">
+  <div class="label">A celebration of love</div>
+  <h2>Two hearts.<br><i>One beautiful journey.</i></h2>
+  <div class="line"></div>
+  <p class="intro">
+    With grateful hearts and the blessings of our families,
+    we invite you to celebrate the beginning of our forever.
+    Your presence would mean the world to us.
+  </p>
+</section>
+
+<section>
+  <div class="label">Save the date</div>
+  <h2>Counting down to forever</h2>
+  <div class="countdown">
+    <div class="time"><strong id="days">00</strong><small>Days</small></div>
+    <div class="time"><strong id="hours">00</strong><small>Hours</small></div>
+    <div class="time"><strong id="minutes">00</strong><small>Minutes</small></div>
+    <div class="time"><strong id="seconds">00</strong><small>Seconds</small></div>
+  </div>
+</section>
+
+<section class="details">
+  <div class="label">Join us</div>
+  <h2>The celebration</h2>
+  <div class="grid">
+    <div class="detail">
+      <div class="label">The date</div>
+      <h3>20 June 2027</h3>
+      <p>Sunday<br>Time to be announced</p>
+    </div>
+    <div class="detail">
+      <div class="label">The location</div>
+      <h3>Bulawayo</h3>
+      <p>Zimbabwe<br>Venue to be announced</p>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&query=Bulawayo+Zimbabwe" target="_blank">VIEW MAP</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="label">Our memories</div>
+  <h2>A glimpse of us</h2>
+  <p class="intro">Every love story is beautiful. This one is ours.</p>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=700" alt="Wedding couple">
+    <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700" alt="Wedding celebration">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=700" alt="Wedding memories">
+    <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=700" alt="Wedding flowers">
+  </div>
+</section>
+
+<section class="rsvp">
+  <div class="label">We would love to see you</div>
+  <h2>Kindly RSVP</h2>
+  <p class="intro">Please let us know if you can join us.</p>
+
+  <form action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
+    <input type="hidden" name="_subject" value="Wedding RSVP - Alexander and Olivia">
+    <input type="text" name="Guest name" placeholder="Your full name" required>
+    <input type="email" name="Email" placeholder="Your email address" required>
+    <select name="Attendance" required>
+      <option value="">Will you attend?</option>
+      <option>Joyfully accepts</option>
+      <option>Regretfully declines</option>
+    </select>
+    <input type="number" name="Guests" min="1" max="10" placeholder="Number of guests">
+    <button type="submit">SEND RSVP</button>
+  </form>
+</section>
+
+<footer>
+  <div class="label">With love</div>
+  <h2>Alexander & Olivia</h2>
+  <p>20 JUNE 2027 · BULAWAYO</p>
+  <div class="line"></div>
+  <p>DESIGNED WITH LOVE BY INSπRE</p>
+</footer>
+
+<script>
+function updateCountdown() {
+  const wedding = new Date("2027-06-20T12:00:00+02:00").getTime();
+  const now = Date.now();
+  const distance = wedding - now;
+
+  if(distance <= 0) {
+    document.querySelector(".countdown").innerHTML = "The celebration is here!";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+  document.getElementById("hours").textContent =
+    Math.floor(distance % 86400000 / 3600000);
+  document.getElementById("minutes").textContent =
+    Math.floor(distance % 3600000 / 60000);
+  document.getElementById("seconds").textContent =
+    Math.floor(distance % 60000 / 1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
